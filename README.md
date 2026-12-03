@@ -23,3 +23,6 @@ Distributed under the [MIT License](./LICENSE).
 ## Contributors
 - **hobbyprogrammer5000** (`hobbyprogrammer5000@gmail.com`) — Creator, Product Direction & Audio QA
 - **Gemini** (`gemini@google.com`) — Architecture, DSP Implementation & Automated Verification
+
+## Demo Video
+- [Watch PULSE-16 Studio Demo (29s, 720p)](https://hobby-programmer-5000.github.io/pulse-16-studio/pulse-16-x-demo.mp4)
