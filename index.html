@@ -7411,6 +7411,13 @@
         ensureAudio();
         const expr = document.getElementById("dspFormulaInput").value.trim();
         try {
+          // The formula runs as code, so only arithmetic is let through: numbers, operators, x, k and the listed Math members.
+          const dspToken = /\s+|\d+(?:\.\d+)?|\.\d+|[<>]=?|[=!]==?|&&|\|\||[-+*\/%(),?:]|Math\.(?:abs|sign|sin|cos|tan|tanh|atan|exp|log|pow|sqrt|min|max|floor|ceil|round|PI|E)\b|[xk]\b/y;
+          if (!expr || expr.length > 300) throw new Error("empty or too long");
+          for (let i = 0; i < expr.length; i = dspToken.lastIndex) {
+            dspToken.lastIndex = i;
+            if (!dspToken.test(expr)) throw new Error("unsupported token");
+          }
           const fn = new Function("x", "k", `return (${expr});`);
           const k = Math.max(0.15, (state.drive || 20) / 100);
           const n = 4096;
@@ -7424,7 +7431,7 @@
           dspModal.classList.remove("open");
           showToast("커스텀 DSP 웨이브쉐이퍼 컴파일 완료!");
         } catch (_) {
-          showToast("DSP 수식 오류: 유효한 JS Math 표현식을 입력하세요");
+          showToast("DSP 수식 오류: 숫자, 연산자, x, k, Math 함수만 쓸 수 있습니다");
         }
       });
 
